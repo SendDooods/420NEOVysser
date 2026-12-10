@@ -1,0 +1,321 @@
+/* Accent colour – set live by the RGB sliders in edit mode (see layout.js) */
+:root {
+    --accent: rgb(255, 140, 0);
+    --accent-hot: rgb(255, 149, 20);
+    --redline: #e5261b;
+    --redline-hot: #ff3b2e;
+    --accent-dark: rgb(140, 77, 0);
+    --accent-deep: rgba(64, 35, 0, 0.8);
+}
+
+* {
+    user-select: none;
+    -webkit-user-drag: none;
+    user-drag: none;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+}
+
+body {
+    background-color: transparent !important;
+    font-family: "Bahnschrift", "Arial Narrow", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+body.demo {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 100%, #24160a 0%, #0c0c0d 60%, #000 100%) !important;
+}
+
+main.speedometer {
+    --dash-width: min(94vw, 860px);
+    position: fixed;
+    left: 50%;
+    bottom: 15px;
+    transform: translateX(-50%);
+    width: var(--dash-width);
+    color: white;
+}
+
+main.speedometer svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: filter 0.4s;
+}
+
+main.speedometer.engine-off svg {
+    filter: brightness(0.55) saturate(0.7);
+}
+
+/* ---------- Gauge scales ---------- */
+.tick { stroke: #d9d9dc; stroke-width: 2; stroke-linecap: butt; }
+.tick.major { stroke-width: 3.5; stroke: #fff; }
+.tick.minor { stroke: #8a8a90; }
+.tick.red { stroke: var(--redline-hot); }
+.turn-line { stroke: rgba(255, 255, 255, 0.05); stroke-width: 0.6; }
+
+.tick-label {
+    fill: #fff;
+    font-size: 21px;
+    font-weight: 800;
+    text-anchor: middle;
+}
+.tick-label.red { fill: var(--redline-hot); }
+
+/* White glow on RPM and Speed numbers/ticks when headlights are on */
+.headlights-on .tick:not(.red),
+.headlights-on .tick-label:not(.red),
+.headlights-on .digital {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.95));
+}
+
+.headlights-on .tick:not(.red) {
+    stroke: #ffffff;
+}
+
+.headlights-on .tick.minor:not(.red) {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.85));
+}
+
+/* Redline ticks, numbers and arc glow red with the headlights */
+.headlights-on .tick.red,
+.headlights-on .tick-label.red,
+.headlights-on .redzone {
+    filter: drop-shadow(0 0 8px var(--redline-hot)) drop-shadow(0 0 2px var(--redline-hot));
+}
+
+.gauge-sub {
+    fill: #bdbdc2;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-anchor: middle;
+}
+.gauge-sub.dim { fill: #77777d; font-size: 11px; letter-spacing: 2px; }
+
+.needle { fill: var(--accent); }
+
+.redzone { opacity: 1; }
+.redline .redzone { animation: redpulse 0.14s alternate infinite; }
+
+@keyframes redpulse {
+    from { opacity: 1; }
+    to   { opacity: 0.35; }
+}
+
+/* ---------- Center display ---------- */
+.brand {
+    fill: var(--accent);
+    font-family: "Orbitron", "Bahnschrift", "Arial Black", Impact, sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 7px;
+    text-anchor: middle;
+}
+.brand-sub {
+    fill: #a8a8ae;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 9px;
+    text-anchor: middle;
+}
+
+.digital {
+    fill: #fff;
+    font-size: 66px;
+    font-weight: 800;
+    text-anchor: middle;
+}
+.unit {
+    fill: #a8a8ae;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-anchor: middle;
+}
+
+.label-sm {
+    fill: #8d8d93;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-anchor: middle;
+}
+.label-xs {
+    fill: #8d8d93;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-anchor: start;
+}
+
+.gear {
+    fill: #fff;
+    font-size: 54px;
+    font-weight: 900;
+    text-anchor: middle;
+}
+
+.odo-box {
+    fill: #000;
+    stroke: #2a2a2d;
+    stroke-width: 1;
+}
+
+.odo-dial {
+    fill: #e6e6ea;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-anchor: middle;
+}
+
+.odo {
+    fill: #a8a8ae;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-anchor: middle;
+}
+
+/* ---------- Bars ---------- */
+.bar { fill: #e8e8ea; }
+.bar.low { fill: #ff2a1a; animation: blink 0.8s steps(1, end) infinite; }
+
+/* ---------- Indicators & status lights ---------- */
+.arrow { fill: #242427; }
+.arrow.on { fill: #27d36b; animation: blink 0.66s steps(1, end) infinite; }
+
+@keyframes blink {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.15; }
+}
+
+#seatbelts   { color: #ff2a1a; }
+#seatbelts.on { color: #27d36b; }
+
+#headlights      { color: #3a3a3d; }
+#headlights.on   { color: #27d36b; }
+#headlights.high { color: #3b9dff; }
+
+#engine .led { fill: #3a3a3d; }
+#engine .eng { fill: #66666b; text-anchor: start; letter-spacing: 1.5px; }
+#engine.on .led { fill: #27d36b; }
+#engine.on .eng { fill: #d0d0d4; }
+
+/* ---------- Layout buttons ---------- */
+.edit-toggle,
+.edit-actions button {
+    font: 700 12px/1 "Bahnschrift", "Segoe UI", Arial, sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #eee;
+    background: #000000CC;
+    border: 1px solid var(--accent-dark);
+    border-radius: 8px;
+    cursor: pointer;
+}
+.edit-actions button:hover {
+    background: var(--accent-deep);
+    border-color: var(--accent);
+}
+
+/* Three-dot edit button, centred above the brand */
+.edit-toggle {
+    -webkit-tap-highlight-color: transparent;
+    position: absolute;
+    left: 50%;
+    top: 10.5%;
+    transform: translate(-50%, -50%);
+    width: 3.6%;
+    min-width: 20px;
+    max-width: 30px;
+    aspect-ratio: 1;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border-color: transparent;
+    opacity: 0.7;
+    z-index: 4;
+}
+.edit-toggle svg { width: 70%; height: 70%; }
+.edit-toggle:hover { opacity: 1; }
+.edit-toggle:hover,
+.edit-toggle:active,
+.edit-toggle[aria-pressed="true"] {
+    opacity: 1;
+    background: transparent;
+    border-color: transparent;
+    color: #fff;
+}
+
+/* Edit bar */
+.edit-actions {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%);
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 5;
+}
+.edit-buttons { display: flex; gap: 8px; }
+
+.color-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    background: #000000CC;
+    border: 1px solid var(--accent-dark);
+    border-radius: 8px;
+    color: #ddd;
+    font: 700 11px/1 "Bahnschrift", "Segoe UI", Arial, sans-serif;
+    cursor: default;
+}
+.color-panel .swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: var(--accent);
+}
+.color-panel label { display: flex; align-items: center; gap: 4px; }
+.color-panel input[type="range"] { width: 64px; margin: 0; }
+.color-panel label:nth-of-type(1) input { accent-color: #ff4040; }
+.color-panel label:nth-of-type(2) input { accent-color: #3ddc66; }
+.color-panel label:nth-of-type(3) input { accent-color: #4a9dff; }
+.edit-actions[hidden] { display: none; }
+.edit-actions button { padding: 8px 14px; }
+.edit-actions #layoutDone { background: var(--accent); border-color: var(--accent-hot); color: #fff; }
+.speedometer.flip-below .edit-actions { bottom: auto; top: 100%; margin: 12px 0 0; }
+
+.resize-handle {
+    display: none;
+    position: absolute;
+    right: -8px;
+    bottom: -8px;
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    cursor: nwse-resize;
+    touch-action: none;
+    z-index: 5;
+}
+main.speedometer.editing {
+    outline: 2px dashed var(--accent);
+    outline-offset: 4px;
+    cursor: move;
+    touch-action: none;
+}
+main.speedometer.editing .resize-handle { display: block; }

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo Vysser Speedometer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="speedometer engine-off" id="dash">
+
+        <svg viewBox="0 0 1000 410" role="img" aria-label="Vehicle instrument cluster" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="face" cx="50%" cy="42%" r="65%">
+                    <stop offset="0" stop-color="#202022"/>
+                    <stop offset="0.65" stop-color="#0b0b0c"/>
+                    <stop offset="1" stop-color="#000"/>
+                </radialGradient>
+                <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#6a6a70"/>
+                    <stop offset="0.5" stop-color="#151517"/>
+                    <stop offset="1" stop-color="#47474c"/>
+                </linearGradient>
+                <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#141416"/>
+                    <stop offset="1" stop-color="#050506"/>
+                </linearGradient>
+                <pattern id="quilt" width="18" height="18" patternUnits="userSpaceOnUse">
+                    <rect width="18" height="18" fill="#0c0b0a"/>
+                    <path d="M9 0 L18 9 L9 18 L0 9 Z" fill="none" stroke="#211c17" stroke-width="1.2"/>
+                    <circle cx="9" cy="0" r="0.9" fill="#4a3a28"/><circle cx="9" cy="18" r="0.9" fill="#4a3a28"/>
+                    <circle cx="0" cy="9" r="0.9" fill="#4a3a28"/><circle cx="18" cy="9" r="0.9" fill="#4a3a28"/>
+                </pattern>
+                <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="3" result="b"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+            </defs>
+
+            <!-- Housing -->
+            <g id="housing">
+                <g fill="#232326" stroke="#232326" stroke-width="6">
+                    <circle cx="225" cy="205" r="187"/><circle cx="775" cy="205" r="187"/>
+                    <rect x="372" y="26" width="256" height="362" rx="28"/>
+                </g>
+                <g fill="url(#quilt)">
+                    <circle cx="225" cy="205" r="187"/><circle cx="775" cy="205" r="187"/>
+                    <rect x="372" y="26" width="256" height="362" rx="28"/>
+                </g>
+            </g>
+
+            <!-- Center display -->
+            <rect x="390" y="34" width="220" height="348" rx="24" fill="url(#panel)" stroke="#262629" stroke-width="2"/>
+
+            <!-- ============ TACHOMETER (left) ============ -->
+            <g transform="translate(225 205)">
+                <circle r="172" fill="url(#bezel)"/>
+                <circle r="164" fill="url(#face)"/>
+                <circle r="161" fill="none" style="stroke:var(--accent-dark)" stroke-width="1.5"/>
+                <g id="tachTurn"></g>
+                <path id="tachRed" class="redzone" fill="none" style="stroke:var(--redline)" stroke-width="7"/>
+                <g id="tachTicks"></g>
+                <text class="gauge-sub" x="0" y="68">RPM</text>
+                <text class="gauge-sub dim" x="0" y="84">x1000</text>
+                <g id="rpmNeedle">
+                    <polygon class="needle" points="0,-148 3.6,-112 2.4,34 -2.4,34 -3.6,-112" filter="url(#glow)"/>
+                </g>
+                <circle r="15" fill="#111" style="stroke:var(--accent)" stroke-width="3"/>
+                <circle r="5" style="fill:var(--accent)"/>
+            </g>
+
+            <!-- ============ SPEEDOMETER (right) ============ -->
+            <g transform="translate(775 205)">
+                <circle r="172" fill="url(#bezel)"/>
+                <circle r="164" fill="url(#face)"/>
+                <circle r="161" fill="none" style="stroke:var(--accent-dark)" stroke-width="1.5"/>
+                <g id="speedTurn"></g>
+                <image href="logo.png" x="-133.8" y="-71.1" width="270" height="139.7" opacity="0.4" preserveAspectRatio="xMidYMid meet"/>
+                <g id="speedTicks"></g>
+                <rect id="odometerBox" class="odo-box" x="-45" y="53" width="90" height="24" rx="3"/>
+                <text id="odometer" class="odo-dial" x="0" y="70">0.0 MI</text>
+                <text class="gauge-sub dim" x="0" y="86">ODOMETER</text>
+                <g id="speedNeedle">
+                    <polygon class="needle" points="0,-148 3.6,-112 2.4,34 -2.4,34 -3.6,-112" filter="url(#glow)"/>
+                </g>
+                <circle r="15" fill="#111" style="stroke:var(--accent)" stroke-width="3"/>
+                <circle r="5" style="fill:var(--accent)"/>
+            </g>
+
+            <!-- ============ CENTER READOUTS ============ -->
+            <g id="indicators">
+                <polygon id="indicatorLeft" class="arrow" transform="translate(440 64)"
+                         points="0,0 14,-11 14,-4.5 30,-4.5 30,4.5 14,4.5 14,11"/>
+                <polygon id="indicatorRight" class="arrow" transform="translate(530 64)"
+                         points="30,0 16,-11 16,-4.5 0,-4.5 0,4.5 16,4.5 16,11"/>
+            </g>
+
+            <text class="brand" x="500" y="108" filter="url(#glow)">NEO</text>
+            <text class="brand-sub" x="500" y="128">VYSSER</text>
+
+            <text id="speed" class="digital" x="500" y="190">0</text>
+            <text id="speedUnit" class="unit" x="500" y="212">MPH</text>
+
+            <line x1="430" y1="226" x2="570" y2="226" stroke="#2a2a2d" stroke-width="2"/>
+
+            <text class="label-sm" x="500" y="245">GEAR</text>
+            <text id="gear" class="gear" x="500" y="289">N</text>
+
+            <text class="label-xs" x="402" y="314">FUEL</text>
+            <rect x="456" y="306" width="126" height="9" rx="4.5" fill="#19191b"/>
+            <rect id="fuel" class="bar" x="456" y="306" width="126" height="9" rx="4.5"/>
+
+            <text class="label-xs" x="402" y="334">HEALTH</text>
+            <rect x="456" y="326" width="126" height="9" rx="4.5" fill="#19191b"/>
+            <rect id="health" class="bar" x="456" y="326" width="126" height="9" rx="4.5"/>
+
+            <g id="seatbelts" transform="translate(432 355)">
+                <circle cx="0" cy="-8" r="3.4" fill="currentColor"/>
+                <path d="M-7,-2 Q0,-5 7,-2 L7,9 L-7,9 Z" fill="currentColor"/>
+                <line x1="-6" y1="-1" x2="6" y2="8" stroke="#050506" stroke-width="2"/>
+            </g>
+
+            <g id="engine" transform="translate(500 355)">
+                <circle class="led" cx="-36" cy="0" r="4"/>
+                <text class="label-sm eng" x="-27" y="4">ENGINE</text>
+            </g>
+
+            <g id="headlights" transform="translate(568 355)">
+                <path d="M-4,-8 C6,-8 10,-4 10,0 C10,4 6,8 -4,8 Z" fill="currentColor"/>
+                <path d="M-8,-6 H-16 M-8,0 H-16 M-8,6 H-16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </g>
+
+        </svg>
+
+        <div class="resize-handle" id="resizeHandle" title="Drag to resize"></div>
+
+        <div class="edit-actions" id="editActions" hidden>
+            <div class="color-panel" id="colorPanel" title="Accent colour">
+                <span class="swatch" id="colorSwatch"></span>
+                <label>R<input type="range" min="0" max="255" id="colorR"></label>
+                <label>G<input type="range" min="0" max="255" id="colorG"></label>
+                <label>B<input type="range" min="0" max="255" id="colorB"></label>
+            </div>
+            <div class="edit-buttons">
+                <button type="button" id="layoutReset">Reset</button>
+                <button type="button" id="layoutDone">Done</button>
+            </div>
+        </div>
+
+        <button type="button" class="edit-toggle" id="layoutToggle" aria-label="Edit layout" title="Edit layout" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.4" fill="currentColor"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="19" cy="12" r="2.4" fill="currentColor"/></svg>
+        </button>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="layout.js"></script>
+    <script src="demo.js"></script>
+</body>
+</html>
